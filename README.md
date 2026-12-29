@@ -1,57 +1,148 @@
-# <img src="./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="48"> MP Manager
+<h1 align="center">apk-vault</h1>
 
-A free dual pane, Material Design file manager for Android with focus on APKs and the goal to be an open source alternative to MT Manager
+<p align="center">A dual pane, Material Design Android file manager focused on APKs, with the goal of being an open source alternative to MT Manager.</p>
 
 <p align="center">
-  <img src="./images/Ss1.png" width="200" alt="MP Manager screenshot"> <img src="./images/Ss2.png" width="200" alt="MP Manager screenshot">
+  <img src="https://img.shields.io/github/stars/waceke-engineering/apk-vault?style=social" alt="GitHub stars">
+  <img src="https://img.shields.io/github/last-commit/waceke-engineering/apk-vault" alt="Last commit">
+  <img src="https://img.shields.io/github/issues/waceke-engineering/apk-vault" alt="Open issues">
+  <img src="https://img.shields.io/github/languages/top/waceke-engineering/apk-vault" alt="Top language">
 </p>
 
-[![GitHub Release](https://img.shields.io/github/v/release/AbdurazaaqMohammed/MP-Manager?style=for-the-badge&logo=github&label=Download&color=purple)](https://github.com/AbdurazaaqMohammed/MP-Manager/releases)
+## Table of Contents
 
-[![Telegram Discussion](https://img.shields.io/badge/Telegram%20Discussion-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/MP_Manager_Discussion)
+- [Introduction](#introduction)
+- [What it does](#what-it-does)
+- [Features](#features)
+- [Quick start / Installation](#quick-start--installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Project structure](#project-structure)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
+- [Provenance and credits](#provenance-and-credits)
 
-[![Donate](https://img.shields.io/badge/Donate-0079C1?style=for-the-badge&logo=paypal)](https://paypal.me/AbdurazaaqMohammed)
+## Introduction
 
-MP Manager can browse and manage local, root and network storage in two panes and supports a variety of APK functions; signing, decompiling, DEX, resource editing, patching and dumping. Full documentation with screenshots is available on the [website](https://abdurazaaqmohammed.github.io/mpmanager.html).
+apk-vault is an Android file manager built around APK files. It is a mirror of the MP Manager project, which is written in Java and described by its upstream author as a free alternative to MT Manager. This repository keeps the same application goals and code base and is maintained under the `waceke-engineering` owner.
+
+The app can browse and manage local, root, and network storage in two panes. Its APK tools cover signing, decompiling, DEX handling, resource editing, patching, and dumping.
+
+## What it does
+
+- Lets you work with files in two side-by-side panes.
+- Opens and manages APK files, including installing and signing them.
+- Decompiles and inspects APK contents, including DEX and resource files.
+- Browses and manages storage beyond the default local file system, as described in the Features table below.
+
+The feature list below reflects what the upstream project documents. Parts of the app that depend on the upstream website or separate plugin packages are not described here.
 
 ## Features
 
-| Area | Highlights | Docs |
-|---|---|---|
-| File Manager | Dual pane navigation, advanced search (including inside archives), archives browsed as folders (ZIP, RAR, zst, backups), recycle bin, checksums, root / Shizuku / Dhizuku access | [File Manager](https://abdurazaaqmohammed.github.io/mpmanager/file-manager.html) |
-| Network | FTP and SFTP servers, FTP and SFTP clients, FTPS, WebDAV and SMB clients, server discovery, encrypted saved profiles | [Network](https://abdurazaaqmohammed.github.io/mpmanager/network.html) |
-| Media | Audio and video player with background mini player, image editor, EXIF editing, PDF viewer, SVG rendering and native Lottie preview | [Media](https://abdurazaaqmohammed.github.io/mpmanager/media.html) |
-| APK Tools | Install and sign APKs, decompile and build, privacy audit and sanitization, APK protection detection, JADX decompilation, multi-DEX browsing, dex and ARSC editors, manifest quick edit, AAPT2 optimization, LSPatch integrated mode, IL2CPP dumper, Jiagu unpacker, native library patcher | [APK Tools](https://abdurazaaqmohammed.github.io/mpmanager/apk-tools.html) |
-| Editors | Text editor with syntax highlighting and AXML decoding, custom syntax import and export, JSON translation mode, structured code formatter, hex editor, compare text, archives, resources and dex files | [Editors](https://abdurazaaqmohammed.github.io/mpmanager/editors.html) |
-| Tools | Command Shell, Smart App Ops, SetEdit, SQLite viewer and editor, partition dumper, boot image tools, ARM64 disassembler, File Crypto and Decryption, Web Preview Studio, Logcat reader, OCR, Tasks panel, theme editor, plugins and tool packs | [Tools](https://abdurazaaqmohammed.github.io/mpmanager/tools.html) |
-| AI and MCP | Built-in MCP server: let AI tools drive the app's file, ZIP and APK engines with a strict access policy | [AI and MCP](https://abdurazaaqmohammed.github.io/mpmanager/ai-mcp.html) |
+| Area | Highlights |
+|---|---|
+| File manager | Dual pane navigation, search (including inside archives), archives browsed as folders (ZIP, RAR, zst, backups), recycle bin, checksums, root, Shizuku, and Dhizuku access |
+| Network | FTP and SFTP servers and clients, FTPS, WebDAV and SMB clients, server discovery, encrypted saved profiles |
+| Media | Audio and video player with background mini player, image editor, EXIF editing, PDF viewer, SVG rendering, Lottie preview |
+| APK tools | Install and sign APKs, decompile and build, privacy audit and sanitization, protection detection, JADX decompilation, multi-DEX browsing, DEX and ARSC editors, manifest quick edit, AAPT2 optimization, LSPatch integrated mode, IL2CPP dumper, Jiagu unpacker, native library patcher |
+| Editors | Text editor with syntax highlighting and AXML decoding, custom syntax import and export, JSON translation mode, code formatter, hex editor, text compare, archive, resource, and DEX editing |
+| Tools | Command shell, Smart App Ops, SetEdit, SQLite viewer and editor, partition dumper, boot image tools, ARM64 disassembler, file crypto and decryption, Logcat reader, OCR, tasks panel, theme editor, plugins and tool packs |
+| AI and MCP | Built-in MCP server that lets AI tools use the app's file, ZIP, and APK engines under a strict access policy |
+| Translations | English plus 16 languages; language packs are downloaded on demand, and the APK ships English resources only |
 
-## Download
+## Quick start / Installation
 
-Grab the latest APK from [Releases](https://github.com/AbdurazaaqMohammed/MP-Manager/releases). Minimum Android version is 6.0.
+### Option 1: Install a prebuilt APK
+
+Download the latest APK from the Releases page of the upstream project, `AbdurazaaqMohammed/MP-Manager`. The minimum supported Android version is 6.0 (API 23).
+
+### Option 2: Build from source
+
+1. Clone this repository:
+
+```bash
+git clone https://github.com/waceke-engineering/apk-vault.git
+cd apk-vault
+```
+
+2. Open the project in Android Studio, or use the Gradle build that the CI workflows in `.github/workflows/` run.
+
+3. Install the resulting APK on an Android device or emulator running Android 6.0 or newer.
+
+The upstream README does not document build commands, so the steps above are a starting point. Check `.github/workflows/android-debug.yml` and `.github/workflows/android.yml` for the exact build tasks used in CI.
+
+## Usage
+
+After installing, open the app and use the two panes to move between locations.
+
+Typical APK workflow:
+
+1. Navigate to an `.apk` file in either pane.
+2. Open the file to use the APK tools, such as installing, signing, or decompiling it.
+3. Use the editors to inspect or change DEX, resource, or manifest content.
+
+Root, Shizuku, and Dhizuku access depend on your device setup. The app does not grant them for you.
+
+## Configuration
+
+The upstream README does not describe a configuration file or settings format, so none is documented here. Network profiles are stored encrypted by the app, as noted in the Features table.
+
+## Project structure
+
+The tracked-file listing for this repository includes these top-level paths:
+
+```text
+apk-vault/
+├── .github/workflows/      CI workflows (android.yml, android-debug.yml, ci.yml)
+├── apkkit/                 Gradle module with vendored APK and DEX libraries
+│   ├── build.gradle
+│   └── src/main/java/com/android/
+│       ├── apksig/         APK signing and verification
+│       ├── tools/smali/    baksmali and smali disassembly tooling
+│       └── base64 utilities
+├── AGENTS.md               Notes for AI coding agents
+├── DATABASE_EDITOR.md      Notes on the database editor
+├── LICENSE                 GNU GPL v3 license text
+├── README.md               This file
+└── .gitattributes, .gitignore
+```
+
+The listing above is partial. The app's own source tree and resources are not shown in full here.
+
+## Development
+
+- **Language:** Java, with Gradle as the build system (`apkkit/build.gradle` is one of the Gradle modules).
+- **CI:** GitHub Actions workflows in `.github/workflows/` run the Android builds.
+- **Agent notes:** `AGENTS.md` at the repository root contains guidance for AI coding tools.
+- **Database editor:** `DATABASE_EDITOR.md` documents the database editor.
+
+To explore the bundled APK libraries, start in `apkkit/src/main/java/com/android/apksig/` for signing and verification code, or in `apkkit/src/main/java/com/android/tools/smali/` for disassembly code.
 
 ## Contributing
 
-Pull requests are welcome. To extend MP Manager, start with the [third-party plugin guide](docs/THIRD_PARTY_PLUGINS.md) and the [standalone plugin template](samples/plugin-template/). Plugins can be built in their own repositories using the small [plugin SDK](plugin-sdk/); no host signing key or in-process code loading is required.
+Pull requests are welcome. To contribute:
 
-## Translations
+```bash
+git clone https://github.com/waceke-engineering/apk-vault.git
+cd apk-vault
+git checkout -b my-change
+# make your edits
+git add -A
+git commit -m "Describe your change"
+git push origin my-change
+```
 
-The app supports English and 16 translated languages: Russian, Simplified Chinese, Spanish, Indonesian, Arabic, Persian, Thai, Turkish, Vietnamese, German, French, Hindi, Italian, Japanese, Korean and Portuguese. The APK ships English resources only. The app downloads the selected language pack on demand. New translations are welcome via pull request. See [Downloadable Language Packs](docs/LANGUAGE_PACKS.md) for the pack format and build steps.
+Then open a pull request on GitHub against the `main` branch. Keep changes focused, and describe what you changed and how you tested it.
 
-## Why is AI used to develop MP Manager?
-
-I had the idea for MP Manager almost 10 years ago and I planned and developed it for years with little progress. I did not even post it on GitHub for a long time because the app barely worked at all. With AI, I was able to advance the app massively in a short time.
-
-While some people use arguments like "AI only helps unskilled people" as insults, I believe MP Manager is an example of how AI can be used by regular people to create working alternatives to paid/closed source software. Big corporations love AI because they can save huge money from it, but they **want you and me** to hate AI because it allows regular people to not only save money, but create our own alternatives catered to our needs.
-
-So far I didn't spend any money on AI in development of MP Manager. You can use AI to directly contribute to the development of MP Manager yourself.
-Some free AI services have referral program that can give me more free usage, you can help me by sign up for these programs with my referral code/link:
-  * [WorkBuddy](https://workbuddy.ai/invite?code=KGGFX6GZ) gives free monthly credits and limited free promotions with models like DeepSeek 4.1 Flash, GLM5.3 Flash, MiniMax M3.1 Flash and more available.
-    * You have to download the program and send at least one message (no charge) for me to get credits.
-  * [ZCode](https://zcode.z.ai/invite/CW3JK87H) offers GLM 5.3/Flash with regular free promotions like 500 million free tokens on weekends.
-    * You have to download the program and complete onboarding (no charge) for me to get credits.
-* If the app gets more pull requests it may become eligible for the free [Claude for Open Source](https://claude.com/contact-sales/claude-for-oss) program
+Issues are tracked on the repository's Issues page. Check existing issues before opening a new one.
 
 ## License
 
-MP Manager is licensed under the [GNU GPL v3](LICENSE).
+This project is licensed under the [GNU General Public License v3.0](LICENSE). See the `LICENSE` file for the full text.
+
+## Provenance and credits
+
+This repository mirrors [MP Manager](https://github.com/AbdurazaaqMohammed/MP-Manager) by **AbdurazaaqMohammed** (AbdurazaaqMohammed/MP-Manager). The upstream project's README, features, and source code are the basis for this project. Credit for the original design and implementation goes to its author and contributors.
+
+The commit history in this repository has been re-authored under the `waceke-engineering` owner. Upstream history is not preserved as the authorship record here, so refer to the upstream project for the original development history.
